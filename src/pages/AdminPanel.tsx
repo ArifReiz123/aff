@@ -63,25 +63,25 @@ export default function AdminPanel() {
 
   const loadStats = async () => {
     try {
-      const { data: users, count: totalUsers } = await supabase
+      const { count: totalUsers } = await supabase
         .from('profiles')
         .select('*', { count: 'exact', head: true })
 
-      const { data: keys, count: totalKeys } = await supabase
+      const { count: totalKeys } = await supabase
         .from('premium_keys')
         .select('*', { count: 'exact', head: true })
 
-      const { data: activeKeys, count: activeKeysCount } = await supabase
+      const { count: activeKeysCount } = await supabase
         .from('premium_keys')
         .select('*', { count: 'exact', head: true })
         .is('used_by', null)
 
-      const { data: usedKeys, count: usedKeysCount } = await supabase
+      const { count: usedKeysCount } = await supabase
         .from('premium_keys')
         .select('*', { count: 'exact', head: true })
         .not('used_by', 'is', null)
 
-      const { data: premiumUsers, count: premiumUsersCount } = await supabase
+      const { count: premiumUsersCount } = await supabase
         .from('profiles')
         .select('*', { count: 'exact', head: true })
         .eq('is_premium', true)
