@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS public.admins (
 
 -- Seed admin email
 INSERT INTO public.admins (email) 
-VALUES ('arelxde@gmail.com')
+VALUES ('arelwhy14@gmail.com')
 ON CONFLICT (email) DO NOTHING;
 
 -- Profiles table
