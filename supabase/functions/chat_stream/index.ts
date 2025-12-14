@@ -5,8 +5,12 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY') || 'sk-emergent-773E84549CeD9F1Ed5'
+const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY')
 const GEMINI_API_URL = 'https://api.emergentmethods.ai/v1/chat/completions'
+
+if (!GEMINI_API_KEY) {
+  console.error('GEMINI_API_KEY is not set in environment variables')
+}
 
 // Daily usage limits
 const FREE_DAILY_LIMIT = 25
