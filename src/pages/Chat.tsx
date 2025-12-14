@@ -18,7 +18,7 @@ interface Message {
 export default function Chat() {
   const { chatId } = useParams()
   const navigate = useNavigate()
-  const { user, profile } = useAuth()
+  const { profile } = useAuth()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
