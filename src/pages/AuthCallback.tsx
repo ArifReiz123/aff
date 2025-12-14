@@ -16,7 +16,7 @@ export default function AuthCallback() {
 
         if (data.session) {
           // Check if profile exists, create if not
-          const { data: profile, error: profileError } = await supabase
+          const { error: profileError } = await supabase
             .from('profiles')
             .select('*')
             .eq('id', data.session.user.id)
